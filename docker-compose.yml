@@ -1,0 +1,85 @@
+version: '3.8'
+
+services:
+  # Auto Live Data Feeder
+  feeder:
+    image: python:3.10-slim
+    container_name: sentinelaim-feeder
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - sentinelaim-network
+    volumes:
+      - .:/workspace
+    working_dir: /workspace
+    command: sh -c "pip install requests pandas numpy --quiet && python auto_feed_live_data.py 1"
+    restart: unless-stopped
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: sentinelaim-db
+    environment:
+      POSTGRES_DB: sentinelaim
+      POSTGRES_USER: sentineladmin
+      POSTGRES_PASSWORD: sentinelpass123
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - sentinelaim-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sentineladmin -d sentinelaim"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # FastAPI Backend
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: sentinelaim-backend
+    environment:
+      DATABASE_URL: postgresql://sentineladmin:sentinelpass123@postgres:5432/sentinelaim
+      SECRET_KEY: your-secret-key-change-in-production
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/docs" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - sentinelaim-network
+    volumes:
+      - ./backend:/app
+      - ./ml_models/models:/app/models
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  # React Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: sentinelaim-frontend
+    ports:
+      - "3000:5173"
+    depends_on:
+      - backend
+    networks:
+      - sentinelaim-network
+    environment:
+      VITE_API_URL: http://localhost:8000
+
+networks:
+  sentinelaim-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+    driver: local

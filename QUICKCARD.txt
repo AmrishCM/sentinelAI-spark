@@ -1,0 +1,97 @@
+# Quick Start Card (Print This!)
+
+## 🚀 3-Minute Setup
+
+### Step 1: Open Command Prompt
+- Press `Windows Key + R`
+- Type: `cmd`
+- Press Enter
+
+### Step 2: Navigate to Folder
+```
+cd C:\Users\Asus\jaya\SentinelAI
+```
+
+### Step 3: Start Everything
+```
+docker-compose up
+```
+
+### Step 4: Wait 30-60 Seconds
+- Watch for `[+] Running 3/3`
+- Keep window open
+
+### Step 5: Open Browser
+- Go to: **http://localhost:3000**
+
+### Step 6: Log In
+- Username: `admin`
+- Password: `admin123`
+
+### Step 7: Enjoy!
+- Explore Dashboard, Threats, Alerts, Logs
+- Try uploading `data/sample_logs.csv`
+
+---
+
+## 🛑 Stop the App
+```
+Press Ctrl + C in command window
+```
+
+---
+
+## 🔄 Restart the App
+```
+docker-compose down
+docker-compose up
+```
+
+---
+
+## 💾 Reset Everything (Clear Database)
+```
+docker-compose down -v
+docker-compose up
+```
+
+---
+
+## 🌐 Important URLs
+
+| Page | URL |
+|------|-----|
+| Dashboard | http://localhost:3000 |
+| API Docs | http://localhost:8000/docs |
+| API Health | http://localhost:8000/api/health |
+
+---
+
+## 📝 Login Info
+
+```
+Username: admin
+Password: admin123
+```
+
+---
+
+## ❌ If It Doesn't Work
+1. Make sure Docker Desktop is running (look for whale icon)
+2. Make sure you're in the right folder
+3. Wait longer (60+ seconds)
+4. Refresh browser (F5)
+5. See `TROUBLESHOOTING.md` for help
+
+---
+
+## 📂 Key Files
+- `.` (this folder) = SentinelAI project
+- `docker-compose.yml` = Configuration (don't edit)
+- `data/sample_logs.csv` = Test data
+- `RUN_ME.md` = Full instructions
+- `TROUBLESHOOTING.md` = Common issues
+
+---
+
+**That's it! You're running an AI cybersecurity monitoring system.** 🎉

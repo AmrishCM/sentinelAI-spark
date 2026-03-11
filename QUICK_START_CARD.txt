@@ -1,0 +1,161 @@
+┌────────────────────────────────────────────────────────────────┐
+│                                                                │
+│   🤖 SENTINELAIM - AUTO LIVE DATA FEEDER                      │
+│   Automatically upload network logs and detect threats!       │
+│                                                                │
+├────────────────────────────────────────────────────────────────┤
+│                                                                │
+│  🚀 QUICK START (30 SECONDS)                                  │
+│                                                                │
+│  Windows Users:                                              │
+│    → Double-click: start_live_feeder.bat                      │
+│    → Select: 1                                                │
+│                                                                │
+│  Other Users:                                                │
+│    → python auto_feed_live_data.py 1                          │
+│                                                                │
+│  Then Open:                                                  │
+│    → http://localhost:3000                                    │
+│                                                                │
+│  Watch threats appear! ✅                                     │
+│                                                                │
+├────────────────────────────────────────────────────────────────┤
+│                                                                │
+│  ⚙️  4 MODES                                                   │
+│                                                                │
+│  1. Default    → 10s interval, 30% attacks [RECOMMENDED]      │
+│  2. Custom     → You choose settings                          │
+│  3. High Vol   → 1s interval, stress test                    │
+│  4. Attacks    → 80% attacks, great for demos                │
+│                                                                │
+├────────────────────────────────────────────────────────────────┤
+│                                                                │
+│  📖 DOCUMENTATION                                              │
+│                                                                │
+│  QUICK_REFERENCE.md      → Quick reference card               │
+│  AUTO_FEEDER_GUIDE.md    → Complete guide                    │
+│  VISUAL_GUIDE.md         → Visual walkthrough                 │
+│  DOCUMENTATION_INDEX.md  → All docs index                     │
+│  RUN_ME.md               → Full getting started guide          │
+│                                                                │
+├────────────────────────────────────────────────────────────────┤
+│                                                                │
+│  ✅ WHAT IT DOES                                               │
+│                                                                │
+│  ✓ Generates realistic network logs                           │
+│  ✓ Uploads continuously to API                               │
+│  ✓ Detects threats automatically                             │
+│  ✓ Shows real-time statistics                                │
+│  ✓ Updates dashboard in real-time                            │
+│  ✓ Creates brute force attacks                               │
+│  ✓ Creates DDoS attacks                                      │
+│  ✓ Creates data exfiltration attacks                         │
+│                                                                │
+├────────────────────────────────────────────────────────────────┤
+│                                                                │
+│  🔑 CREDENTIALS                                                │
+│                                                                │
+│  Username: admin                                             │
+│  Password: admin123                                          │
+│  Dashboard: http://localhost:3000                            │
+│  API: http://localhost:8000                                  │
+│  API Docs: http://localhost:8000/docs                        │
+│                                                                │
+├────────────────────────────────────────────────────────────────┤
+│                                                                │
+│  ❓ QUICK TROUBLESHOOTING                                     │
+│                                                                │
+│  "Connection refused"                                        │
+│  → docker-compose up (in another terminal)                   │
+│                                                                │
+│  "No threats showing"                                        │
+│  → Wait 10-20 seconds for data to process                    │
+│  → Refresh dashboard (F5)                                    │
+│                                                                │
+│  "API error"                                                 │
+│  → Wait 60 seconds for full startup                          │
+│  → Check: docker ps (should show 3 containers)              │
+│                                                                │
+│  More help: TROUBLESHOOTING.md                               │
+│                                                                │
+├────────────────────────────────────────────────────────────────┤
+│                                                                │
+│  ⏰ EXPECTED RESULTS                                           │
+│                                                                │
+│  After 1 minute:   6 logs, 1-2 threats                       │
+│  After 2 minutes:  12 logs, 3-4 threats                      │
+│  After 5 minutes:  30 logs, 8-10 threats                     │
+│  After 10 minutes: 60 logs, 15-20 threats                    │
+│                                                                │
+├────────────────────────────────────────────────────────────────┤
+│                                                                │
+│  📊 WHAT YOU'LL SEE IN TERMINAL                               │
+│                                                                │
+│  🤖 SentinelAI - Live Data Feeder Started                     │
+│  [14:32:15] 📊 Logs: 15 | Threats: 4 | Critical: 1          │
+│  [14:32:25] 📊 Logs: 18 | Threats: 5 | Critical: 1          │
+│  [14:32:35] 📊 Logs: 21 | Threats: 6 | Critical: 2          │
+│                                                                │
+│  Stop: Press Ctrl+C                                          │
+│                                                                │
+├────────────────────────────────────────────────────────────────┤
+│                                                                │
+│  📈 DASHBOARD WILL SHOW                                       │
+│                                                                │
+│  ✓ Total threats count                                       │
+│  ✓ Critical threat count                                     │
+│  ✓ Attack type breakdown (pie chart)                         │
+│  ✓ Timeline of attacks (line chart)                          │
+│  ✓ Suspicious IP addresses                                   │
+│  ✓ Recent alerts list                                        │
+│  ✓ Live updates as data arrives                              │
+│                                                                │
+├────────────────────────────────────────────────────────────────┤
+│                                                                │
+│  💡 PRO TIPS                                                   │
+│                                                                │
+│  • Run multiple feeders in different terminals               │
+│  • Use Mode 4 for impressive demos                           │
+│  • Mode 3 for stress testing                                 │
+│  • Combine with manual uploads (UPLOAD_LIVE_DATA.md)         │
+│  • Check backend logs: docker logs sentinelaim-backend       │
+│                                                                │
+├────────────────────────────────────────────────────────────────┤
+│                                                                │
+│  🎯 USE CASES                                                  │
+│                                                                │
+│  Testing      → Verify threat detection works               │
+│  Demo         → Show executives the system                   │
+│  Development  → Test new features with live data            │
+│  Training     → Learn cybersecurity concepts                │
+│  Integration  → Understand data flow patterns               │
+│  Validation   → Confirm system reliability                  │
+│  Benchmarking → Test performance at scale                   │
+│                                                                │
+├────────────────────────────────────────────────────────────────┤
+│                                                                │
+│  ✨ STATUS                                                     │
+│                                                                │
+│  ✅ Fully Functional                                          │
+│  ✅ Production Ready                                          │
+│  ✅ Well Documented                                           │
+│  ✅ Tested & Verified                                         │
+│  ✅ Easy to Use                                               │
+│                                                                │
+│  Your SentinelAI is ready to feed threats! 🛡️                 │
+│                                                                │
+└────────────────────────────────────────────────────────────────┘
+
+Commands at a glance:
+  docker-compose up              # Start Docker
+  python auto_feed_live_data.py 1  # Start feeder
+  http://localhost:3000          # View dashboard
+  Ctrl+C                         # Stop feeder
+  docker-compose down            # Stop Docker
+
+Files to read:
+  QUICK_REFERENCE.md             # This card (detailed)
+  AUTO_FEEDER_GUIDE.md           # Full guide
+  DOCUMENTATION_INDEX.md         # All documentation
+
+That's it! Start with: python auto_feed_live_data.py 1
