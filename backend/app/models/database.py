@@ -7,17 +7,23 @@ import enum
 import os
 
 # Database configuration
-# Use PostgreSQL in production, SQLite for local development
-DB_TYPE = os.getenv("DB_TYPE", "sqlite")
+# Prefer DATABASE_URL (Render, etc.), fallback to SQLite for local dev/demo.
+DB_TYPE = os.getenv("DB_TYPE", "").lower()
+DATABASE_URL = os.getenv("DATABASE_URL")
 
-if DB_TYPE == "postgresql":
-    DATABASE_URL = "postgresql://sentineladmin:sentinelpass123@localhost:5432/sentinelaim"
-else:
-    # SQLite for local development/demo
-    DATABASE_URL = "sqlite:///./sentinelaim.db"
+if not DATABASE_URL:
+    if DB_TYPE == "postgresql":
+        DATABASE_URL = "postgresql://sentineladmin:sentinelpass123@localhost:5432/sentinelaim"
+    else:
+        DATABASE_URL = "sqlite:///./sentinelaim.db"
+
+# SQLAlchemy prefers postgresql:// over postgres://
+if DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
 
 # SQLAlchemy setup
-if DB_TYPE == "sqlite":
+is_sqlite = DATABASE_URL.startswith("sqlite")
+if is_sqlite:
     engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False}, echo=True)
 else:
     engine = create_engine(DATABASE_URL, echo=True)
